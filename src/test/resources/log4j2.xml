@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+
+    <Appenders>
+
+        <!-- Console (ONLY ERROR) -->
+        <Console name="Console">
+			<PatternLayout pattern="%-5level - %msg%n" />
+            <Filters>
+				<ThresholdFilter level="error" onMatch="ACCEPT"
+					onMismatch="DENY" />
+            </Filters>
+        </Console>
+
+        <!-- All logs file -->
+        <File name="FileLogger" fileName="logs/app.log" append="false">
+			<PatternLayout pattern="%-5level - %msg%n" />
+        </File>
+
+        <!-- Exception only file -->
+        <File name="ExceptionLogger" fileName="logs/exception.log" append="false">
+			<PatternLayout pattern="%-5level - %msg%n" />
+            <Filters>
+				<ThresholdFilter level="error" onMatch="ACCEPT"
+					onMismatch="DENY" />
+            </Filters>
+        </File>
+
+        <!-- ✅ NEW: Warning only file -->
+        <File name="WarningLogger" fileName="logs/warning.log" append="false">
+			<PatternLayout pattern="%-5level - %msg%n" />
+            <Filters>
+				<ThresholdFilter level="warn" onMatch="ACCEPT"
+					onMismatch="DENY" />
+            </Filters>
+        </File>
+
+    </Appenders>
+
+    <Loggers>
+
+        <!-- Root logger -->
+        <Root level="info">
+			<AppenderRef ref="Console" />
+			<AppenderRef ref="FileLogger" />
+			<AppenderRef ref="ExceptionLogger" />
+			<AppenderRef ref="WarningLogger" /> <!-- ✅ Add here -->
+        </Root>
+
+    </Loggers>
+
+</Configuration>
